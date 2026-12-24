@@ -1,0 +1,3 @@
+/node_modules/** -text linguist-vendored
+/__pycache__/** binary linguist-generated
+*.md text eol=lf
