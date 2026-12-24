@@ -2,7 +2,14 @@
 
 Skill cho Codex và bộ công cụ dựng video bản đồ dọc từ storyboard JSON. Bạn có thể chạy bản mẫu bằng dòng lệnh, sau đó dùng Codex để thay địa điểm, nhịp zoom và lời đọc.
 
-![Sáu mốc chuyển động trong video mẫu về Úc](examples/contact_preview.jpg)
+## Cấu trúc dự án
+
+- Hai skill nằm trong [.agents/skills](.agents/skills), gồm Map Shorts Maker và Map Longform Maker.
+- Mã dựng chính nằm ở thư mục gốc. Các kịch bản và mã dựng từng dự án nằm trong [jobs](jobs).
+- Chạy thử bằng [jobs/demo](jobs/demo). Các dự án cũ lưu mã nguồn để tham khảo, có thể cần đường dẫn Windows, thư viện hoặc tư liệu riêng. Các tệp thời gian, hình, giọng, bản thu và dữ liệu phát sinh không đi kèm.
+- Đặt tài nguyên của bạn trong assets/, branding/ và references/. Danh mục sfx_catalog.json chỉ liệt kê đường dẫn. Thư mục publish/ dành cho đóng gói cục bộ.
+- Thư mục output/, bộ nhớ đệm, node_modules và bản xuất không được theo dõi.
+- Tiện ích patch_capcut.py phụ thuộc dự án aieditvideo bên ngoài (audio.audio_ops, capcut.patcher và config). Đặt AIEDITVIDEO_HOME tới thư mục đó nếu cần. Bản demo không dùng CapCut.
 
 ## Chạy thử trên Windows
 
@@ -16,7 +23,7 @@ npm.cmd run preview
 npm.cmd run demo
 ```
 
-Mở `examples/contact_preview.jpg` để xem bố cục và `examples/demo.mp4` để xem chuyển động. Bản mẫu dài 3 giây, 1080 × 1920, 30 fps, chủ đích không có âm thanh. Bản đồ hoạt hình dùng dữ liệu world-atlas cài cùng npm.
+Mở `jobs/demo/contact_preview.jpg` để xem bố cục và `jobs/demo/demo.mp4` để xem chuyển động. Bản mẫu dài 3 giây, 1080 × 1920, 30 fps, chủ đích không có âm thanh. Bản đồ hoạt hình dùng dữ liệu world-atlas cài cùng npm.
 
 Nếu Chrome hoặc FFmpeg nằm ngoài đường dẫn mặc định, đặt biến môi trường trước khi chạy. Thay hai đường dẫn ví dụ bằng đường dẫn trên máy bạn.
 
@@ -38,15 +45,13 @@ Các công cụ Python là tùy chọn. Dùng môi trường ảo riêng và Pyt
 ```powershell
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install faster-whisper soundfile
-New-Item -ItemType Directory -Force jobs/demo
-Copy-Item examples/storyboard.json jobs/demo/storyboard.json
 ```
 
 Chỉ chạy hai lệnh này khi cần tạo giọng từ mẫu. Mỗi lần dùng một câu ngắn.
 
 ```powershell
 .venv\Scripts\python.exe -m pip install vieneu==3.8.7
-.venv\Scripts\python.exe voice.py jobs/demo/sample.wav "Cùng nhìn vào bản đồ nhé." jobs/demo/voice.wav
+.venv\Scripts\python.exe jobs/demo/voice.py jobs/demo/sample.wav "Cùng nhìn vào bản đồ nhé." jobs/demo/voice.wav
 ```
 
 Căn thời gian theo lời đọc rồi xuất video.

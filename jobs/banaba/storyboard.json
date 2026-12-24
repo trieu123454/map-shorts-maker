@@ -1,0 +1,1117 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "words_json": "captions.json",
+  "duration_s": 86.02,
+  "no_glow": true,
+  "font_family": "Arial, sans-serif",
+  "camera": [
+    {
+      "t": 0,
+      "lon": 150,
+      "lat": -11,
+      "scale": 740
+    },
+    {
+      "t": 2.85,
+      "lon": 169.53,
+      "lat": -0.86,
+      "scale": 3880
+    },
+    {
+      "t": 3.4,
+      "lon": 169.53,
+      "lat": -0.86,
+      "scale": 4500
+    },
+    {
+      "t": 26,
+      "lon": 169,
+      "lat": -1,
+      "scale": 3500
+    },
+    {
+      "t": 30,
+      "lon": 161,
+      "lat": -12,
+      "scale": 1670
+    },
+    {
+      "t": 35,
+      "lon": 159,
+      "lat": -14,
+      "scale": 1880
+    },
+    {
+      "t": 39,
+      "lon": 156,
+      "lat": -13,
+      "scale": 1350
+    },
+    {
+      "t": 45,
+      "lon": 162,
+      "lat": -10,
+      "scale": 1780
+    },
+    {
+      "t": 57,
+      "lon": 162,
+      "lat": -10,
+      "scale": 1780
+    },
+    {
+      "t": 64,
+      "lon": 156,
+      "lat": -14,
+      "scale": 1550
+    },
+    {
+      "t": 71,
+      "lon": 173,
+      "lat": -8,
+      "scale": 2420
+    },
+    {
+      "t": 74,
+      "lon": 173,
+      "lat": -8,
+      "scale": 2520
+    },
+    {
+      "t": 80.5,
+      "lon": 174,
+      "lat": -9,
+      "scale": 3030
+    },
+    {
+      "t": 86,
+      "lon": 174,
+      "lat": -9,
+      "scale": 3030
+    }
+  ],
+  "scenes": [
+    {
+      "start_s": 2.85,
+      "end_s": 7.1,
+      "img": "banaba/island.jpg",
+      "type": "photo",
+      "zoom": 1.35,
+      "fade_in": 0.24,
+      "fade_out": 0.2,
+      "dim": 0.05
+    },
+    {
+      "start_s": 21.26,
+      "end_s": 30.74,
+      "img": "banaba/island.jpg",
+      "type": "photo",
+      "zoom": 1.59,
+      "fade_in": 0.24,
+      "fade_out": 0.2,
+      "dim": 0.05
+    },
+    {
+      "start_s": 34.63,
+      "end_s": 40.65,
+      "img": "banaba/island.jpg",
+      "type": "photo",
+      "zoom": 1.31,
+      "fade_in": 0.24,
+      "fade_out": 0.2,
+      "dim": 0.05
+    },
+    {
+      "start_s": 44.94,
+      "end_s": 59.33,
+      "img": "banaba/island.jpg",
+      "type": "photo",
+      "zoom": 1.42,
+      "fade_in": 0.24,
+      "fade_out": 0.2,
+      "dim": 0.05
+    },
+    {
+      "start_s": 63.8,
+      "end_s": 73.54,
+      "img": "banaba/island.jpg",
+      "type": "photo",
+      "zoom": 1.47,
+      "fade_in": 0.24,
+      "fade_out": 0.2,
+      "dim": 0.05
+    },
+    {
+      "start_s": 79.94,
+      "end_s": 86.4,
+      "img": "banaba/island.jpg",
+      "type": "photo",
+      "zoom": 1.26,
+      "fade_in": 0.24,
+      "fade_out": 0.2,
+      "dim": 0.05
+    },
+    {
+      "start_s": 6.9,
+      "end_s": 21.5,
+      "type": "photo",
+      "img": "banaba/office.png",
+      "zoom": 1.12
+    }
+  ],
+  "badges": [
+    {
+      "start_s": 18.14,
+      "end_s": 19.49,
+      "text": "NO, NO, NO!",
+      "y": 520,
+      "x": 540,
+      "font_size": 54,
+      "bg": "#b6372c",
+      "style": "pop"
+    },
+    {
+      "start_s": 23.52,
+      "end_s": 27.83,
+      "text": "EARLY 1900s",
+      "y": 490,
+      "x": 540,
+      "font_size": 54,
+      "bg": "#b6372c",
+      "style": "pop"
+    },
+    {
+      "start_s": 38.85,
+      "end_s": 40.48,
+      "text": "NO LOCAL TAXES",
+      "y": 490,
+      "x": 540,
+      "font_size": 54,
+      "bg": "#b6372c",
+      "style": "pop"
+    },
+    {
+      "start_s": 54.4,
+      "end_s": 56.5,
+      "text": "BIRD POOP",
+      "y": 401,
+      "x": 540,
+      "font_size": 54,
+      "bg": "#b6372c",
+      "style": "pop"
+    },
+    {
+      "start_s": 70.41,
+      "end_s": 73.54,
+      "text": "1979",
+      "y": 490,
+      "x": 540,
+      "font_size": 54,
+      "bg": "#b6372c",
+      "style": "pop"
+    },
+    {
+      "start_s": 73.72,
+      "end_s": 76.32,
+      "text": "1945",
+      "y": 336,
+      "x": 540,
+      "font_size": 54,
+      "bg": "#b6372c",
+      "style": "pop"
+    },
+    {
+      "start_s": 3,
+      "end_s": 7,
+      "text": "BANABA",
+      "x": 540,
+      "y": 430,
+      "font_size": 103,
+      "fg": "#ffdf75"
+    },
+    {
+      "start_s": 3.7,
+      "end_s": 7,
+      "text": "KIRIBATI",
+      "x": 540,
+      "y": 540,
+      "font_size": 40,
+      "fg": "#ffffff"
+    },
+    {
+      "start_s": 21.6,
+      "end_s": 23.37,
+      "text": "A JOKE?",
+      "x": 540,
+      "y": 476,
+      "font_size": 84,
+      "fg": "#ffdf75"
+    },
+    {
+      "start_s": 28.6,
+      "end_s": 30.66,
+      "text": "PHOSPHATE",
+      "x": 540,
+      "y": 450,
+      "font_size": 68,
+      "fg": "#ffdf75"
+    },
+    {
+      "start_s": 43,
+      "end_s": 45,
+      "text": "6 km?",
+      "x": 540,
+      "y": 395,
+      "font_size": 100,
+      "fg": "#ffdf75"
+    },
+    {
+      "start_s": 48.1,
+      "end_s": 50.76,
+      "text": "A ONE-HOUR WALK",
+      "x": 540,
+      "y": 446,
+      "font_size": 55,
+      "fg": "#ffdf75"
+    },
+    {
+      "start_s": 51.23,
+      "end_s": 53.46,
+      "text": "WHERE FROM?",
+      "x": 540,
+      "y": 470,
+      "font_size": 69,
+      "fg": "#ffdf75"
+    },
+    {
+      "start_s": 56.62,
+      "end_s": 59.22,
+      "text": "PHOSPHATE",
+      "x": 540,
+      "y": 443,
+      "font_size": 73,
+      "fg": "#ffdf75"
+    },
+    {
+      "start_s": 66.72,
+      "end_s": 70.07,
+      "text": "ALMOST 90%",
+      "x": 540,
+      "y": 436,
+      "font_size": 83,
+      "fg": "#ffdf75"
+    },
+    {
+      "start_s": 71.74,
+      "end_s": 73.54,
+      "text": "MINING ENDS",
+      "x": 540,
+      "y": 1144,
+      "font_size": 57,
+      "fg": "#ffdf75"
+    },
+    {
+      "start_s": 76.32,
+      "end_s": 79.84,
+      "text": "2,000 km",
+      "x": 540,
+      "y": 344,
+      "font_size": 62,
+      "fg": "#ffdf75"
+    },
+    {
+      "start_s": 80.15,
+      "end_s": 86.3,
+      "text": "BANABA",
+      "x": 540,
+      "y": 424,
+      "font_size": 91,
+      "fg": "#ffdf75"
+    },
+    {
+      "start_s": 81.26,
+      "end_s": 86.3,
+      "text": "TODAY",
+      "x": 540,
+      "y": 536,
+      "font_size": 43,
+      "fg": "#ffffff"
+    },
+    {
+      "start_s": 0,
+      "end_s": 87,
+      "x": 540,
+      "y": 1735,
+      "font_size": 22,
+      "text": "Imagery: Esri  /  Icons: Twemoji (CC BY 4.0)"
+    }
+  ],
+  "stickers": [
+    {
+      "start_s": 6.94,
+      "end_s": 21.44,
+      "img": "banaba/visitor.png",
+      "x": 245,
+      "y": 1030,
+      "h": 592,
+      "anim": "bob",
+      "ground_shadow": true
+    },
+    {
+      "start_s": 6.94,
+      "end_s": 21.44,
+      "img": "banaba/director.png",
+      "x": 836,
+      "y": 985,
+      "h": 622,
+      "anim": "bob",
+      "flip_x": true
+    },
+    {
+      "start_s": 6.94,
+      "end_s": 21.44,
+      "img": "banaba/desk.png",
+      "x": 819,
+      "y": 1215,
+      "h": 284,
+      "anim": "pop"
+    },
+    {
+      "start_s": 7.58,
+      "end_s": 9.15,
+      "img": "banaba/house.png",
+      "x": 540,
+      "y": 550,
+      "h": 257,
+      "anim": "float"
+    },
+    {
+      "start_s": 9.65,
+      "end_s": 11.12,
+      "img": "banaba/key.png",
+      "x": 690,
+      "y": 780,
+      "h": 154,
+      "anim": "float",
+      "move_to": {
+        "x": 393,
+        "y": 950,
+        "dur": 1.1699999999999988,
+        "start_s": 9.75,
+        "arc_y": -85
+      }
+    },
+    {
+      "start_s": 11.43,
+      "end_s": 13.2,
+      "img": "banaba/car.png",
+      "x": 540,
+      "y": 550,
+      "h": 257,
+      "anim": "float"
+    },
+    {
+      "start_s": 14,
+      "end_s": 15.7,
+      "img": "banaba/cash.png",
+      "x": 690,
+      "y": 780,
+      "h": 154,
+      "anim": "float",
+      "move_to": {
+        "x": 393,
+        "y": 950,
+        "dur": 1.3999999999999992,
+        "start_s": 14.1,
+        "arc_y": -85
+      }
+    },
+    {
+      "start_s": 16.4,
+      "end_s": 18.16,
+      "img": "banaba/train.png",
+      "x": 540,
+      "y": 550,
+      "h": 257,
+      "anim": "float"
+    },
+    {
+      "start_s": 19.24,
+      "end_s": 21.28,
+      "img": "banaba/pick.png",
+      "x": 540,
+      "y": 550,
+      "h": 257,
+      "anim": "chop"
+    },
+    {
+      "start_s": 25.85,
+      "end_s": 28.1,
+      "img": "banaba/coin.png",
+      "x": 320,
+      "y": 846,
+      "h": 117,
+      "anim": "cheer"
+    },
+    {
+      "start_s": 26.16,
+      "end_s": 28.1,
+      "img": "banaba/coin.png",
+      "x": 431,
+      "y": 888,
+      "h": 117,
+      "anim": "cheer"
+    },
+    {
+      "start_s": 26.470000000000002,
+      "end_s": 28.1,
+      "img": "banaba/coin.png",
+      "x": 542,
+      "y": 930,
+      "h": 117,
+      "anim": "cheer"
+    },
+    {
+      "start_s": 26.78,
+      "end_s": 28.1,
+      "img": "banaba/coin.png",
+      "x": 653,
+      "y": 888,
+      "h": 117,
+      "anim": "cheer"
+    },
+    {
+      "start_s": 27.09,
+      "end_s": 28.1,
+      "img": "banaba/coin.png",
+      "x": 764,
+      "y": 846,
+      "h": 117,
+      "anim": "cheer"
+    },
+    {
+      "start_s": 27.94,
+      "end_s": 30.6,
+      "img": "banaba/rock.png",
+      "x": 539,
+      "y": 910,
+      "h": 272,
+      "anim": "float"
+    },
+    {
+      "start_s": 34.77,
+      "end_s": 40.48,
+      "img": "banaba/house.png",
+      "x": 381,
+      "y": 815,
+      "h": 173,
+      "anim": "float"
+    },
+    {
+      "start_s": 35.42,
+      "end_s": 40.48,
+      "img": "banaba/bolt.png",
+      "x": 650,
+      "y": 815,
+      "h": 173,
+      "anim": "float"
+    },
+    {
+      "start_s": 36.28,
+      "end_s": 40.48,
+      "img": "banaba/hospital.png",
+      "x": 381,
+      "y": 1045,
+      "h": 173,
+      "anim": "float"
+    },
+    {
+      "start_s": 36.86,
+      "end_s": 40.48,
+      "img": "banaba/school.png",
+      "x": 650,
+      "y": 1045,
+      "h": 173,
+      "anim": "float"
+    },
+    {
+      "start_s": 46.72,
+      "end_s": 50.78,
+      "img": "banaba/train.png",
+      "x": 849,
+      "y": 970,
+      "h": 189,
+      "anim": "float",
+      "move_to": {
+        "x": 233,
+        "y": 990,
+        "dur": 3.7600000000000025,
+        "start_s": 46.82,
+        "arc_y": -85
+      }
+    },
+    {
+      "start_s": 51,
+      "end_s": 53.43,
+      "img": "banaba/cash.png",
+      "x": 540,
+      "y": 862,
+      "h": 263,
+      "anim": "float"
+    },
+    {
+      "start_s": 53.45,
+      "end_s": 56.75,
+      "img": "banaba/bird.png",
+      "x": 541,
+      "y": 685,
+      "h": 210,
+      "anim": "float"
+    },
+    {
+      "start_s": 54.34,
+      "end_s": 56.69,
+      "img": "banaba/poop.png",
+      "x": 540,
+      "y": 841,
+      "h": 130,
+      "anim": "float",
+      "move_to": {
+        "x": 535,
+        "y": 1143,
+        "dur": 2.0499999999999945,
+        "start_s": 54.440000000000005,
+        "arc_y": -85
+      }
+    },
+    {
+      "start_s": 56.65,
+      "end_s": 59.21,
+      "img": "banaba/rock.png",
+      "x": 396,
+      "y": 957,
+      "h": 206,
+      "anim": "float"
+    },
+    {
+      "start_s": 57.77,
+      "end_s": 59.21,
+      "img": "banaba/plant.png",
+      "x": 665,
+      "y": 913,
+      "h": 229,
+      "anim": "float"
+    },
+    {
+      "start_s": 63.95,
+      "end_s": 65.37,
+      "img": "banaba/rock.png",
+      "x": 537,
+      "y": 906,
+      "h": 224,
+      "anim": "float"
+    },
+    {
+      "start_s": 65.37,
+      "end_s": 66.7,
+      "img": "banaba/cash.png",
+      "x": 540,
+      "y": 906,
+      "h": 213,
+      "anim": "float"
+    },
+    {
+      "start_s": 67.15,
+      "end_s": 70.08,
+      "img": "banaba/rock.png",
+      "x": 369,
+      "y": 824,
+      "h": 155,
+      "anim": "float"
+    },
+    {
+      "start_s": 67.34,
+      "end_s": 70.08,
+      "img": "banaba/rock.png",
+      "x": 530,
+      "y": 824,
+      "h": 155,
+      "anim": "float"
+    },
+    {
+      "start_s": 67.53,
+      "end_s": 70.08,
+      "img": "banaba/rock.png",
+      "x": 691,
+      "y": 824,
+      "h": 155,
+      "anim": "float"
+    },
+    {
+      "start_s": 67.72,
+      "end_s": 70.08,
+      "img": "banaba/rock.png",
+      "x": 369,
+      "y": 952,
+      "h": 155,
+      "anim": "float"
+    },
+    {
+      "start_s": 67.91000000000001,
+      "end_s": 70.08,
+      "img": "banaba/rock.png",
+      "x": 530,
+      "y": 952,
+      "h": 155,
+      "anim": "float"
+    },
+    {
+      "start_s": 68.10000000000001,
+      "end_s": 70.08,
+      "img": "banaba/rock.png",
+      "x": 691,
+      "y": 952,
+      "h": 155,
+      "anim": "float"
+    }
+  ],
+  "map_labels": [
+    {
+      "start_s": 0.32,
+      "end_s": 2.95,
+      "lon": 169.536,
+      "lat": -0.859,
+      "dy": -99,
+      "text": "BANABA",
+      "size": 45
+    },
+    {
+      "start_s": 30.64,
+      "end_s": 34.74,
+      "lon": 169.536,
+      "lat": -0.859,
+      "dy": -99,
+      "text": "BANABA",
+      "size": 45
+    },
+    {
+      "start_s": 30.64,
+      "end_s": 34.74,
+      "lon": 153,
+      "lat": -27.4,
+      "dy": -28,
+      "text": "AUSTRALIA",
+      "size": 39,
+      "dx": -139
+    },
+    {
+      "start_s": 40.55,
+      "end_s": 45.04,
+      "lon": 169.536,
+      "lat": -0.859,
+      "dy": -99,
+      "text": "BANABA",
+      "size": 45
+    },
+    {
+      "start_s": 40.55,
+      "end_s": 45.04,
+      "lon": 153,
+      "lat": -27.4,
+      "dy": -28,
+      "text": "AUSTRALIA",
+      "size": 39,
+      "dx": -139
+    },
+    {
+      "start_s": 59.2,
+      "end_s": 63.94,
+      "lon": 169.536,
+      "lat": -0.859,
+      "dy": -99,
+      "text": "BANABA",
+      "size": 45
+    },
+    {
+      "start_s": 59.2,
+      "end_s": 63.94,
+      "lon": 153,
+      "lat": -27.4,
+      "dy": -28,
+      "text": "AUSTRALIA",
+      "size": 39,
+      "dx": -139
+    },
+    {
+      "start_s": 73.5,
+      "end_s": 80.08,
+      "lon": 169.536,
+      "lat": -0.859,
+      "dy": -99,
+      "text": "BANABA",
+      "size": 45
+    },
+    {
+      "start_s": 73.5,
+      "end_s": 80.08,
+      "lon": 179.98,
+      "lat": -16.49,
+      "dy": 62,
+      "text": "RABI, FIJI",
+      "size": 45,
+      "dx": -80
+    }
+  ],
+  "pins": [
+    {
+      "start_s": 0.32,
+      "end_s": 2.95,
+      "lon": 169.536,
+      "lat": -0.859,
+      "pulse": true,
+      "color": "#ffbf36"
+    },
+    {
+      "start_s": 30.64,
+      "end_s": 34.74,
+      "lon": 169.536,
+      "lat": -0.859,
+      "pulse": true,
+      "color": "#ffbf36"
+    },
+    {
+      "start_s": 30.64,
+      "end_s": 34.74,
+      "lon": 153,
+      "lat": -27.4,
+      "pulse": true,
+      "color": "#ffbf36"
+    },
+    {
+      "start_s": 40.55,
+      "end_s": 45.04,
+      "lon": 169.536,
+      "lat": -0.859,
+      "pulse": true,
+      "color": "#ffbf36"
+    },
+    {
+      "start_s": 40.55,
+      "end_s": 45.04,
+      "lon": 153,
+      "lat": -27.4,
+      "pulse": true,
+      "color": "#ffbf36"
+    },
+    {
+      "start_s": 59.2,
+      "end_s": 63.94,
+      "lon": 169.536,
+      "lat": -0.859,
+      "pulse": true,
+      "color": "#ffbf36"
+    },
+    {
+      "start_s": 59.2,
+      "end_s": 63.94,
+      "lon": 153,
+      "lat": -27.4,
+      "pulse": true,
+      "color": "#ffbf36"
+    },
+    {
+      "start_s": 73.5,
+      "end_s": 80.08,
+      "lon": 169.536,
+      "lat": -0.859,
+      "pulse": true,
+      "color": "#ffbf36"
+    },
+    {
+      "start_s": 73.5,
+      "end_s": 80.08,
+      "lon": 179.98,
+      "lat": -16.49,
+      "pulse": true,
+      "color": "#ffbf36"
+    }
+  ],
+  "routes": [
+    {
+      "start_s": 30.64,
+      "end_s": 34.74,
+      "from": [
+        169.536,
+        -0.859
+      ],
+      "to": [
+        153,
+        -27.4
+      ],
+      "arc_y": 15,
+      "draw_dur": 1.55,
+      "travel_dur": 3.6500000000000012,
+      "sticker": "banaba/boat.png",
+      "sticker_h": 100,
+      "color": "#ffda49"
+    },
+    {
+      "start_s": 40.55,
+      "end_s": 45.04,
+      "from": [
+        153,
+        -27.4
+      ],
+      "to": [
+        169.536,
+        -0.859
+      ],
+      "arc_y": 15,
+      "draw_dur": 1.55,
+      "travel_dur": 4.040000000000002,
+      "sticker": "banaba/boat.png",
+      "sticker_h": 100,
+      "color": "#ffda49"
+    },
+    {
+      "start_s": 59.2,
+      "end_s": 63.94,
+      "from": [
+        169.536,
+        -0.859
+      ],
+      "to": [
+        153,
+        -27.4
+      ],
+      "arc_y": 15,
+      "draw_dur": 1.55,
+      "travel_dur": 4.289999999999995,
+      "sticker": "banaba/boat.png",
+      "sticker_h": 100,
+      "color": "#ffda49"
+    },
+    {
+      "start_s": 74.4,
+      "end_s": 80.03,
+      "from": [
+        169.536,
+        -0.859
+      ],
+      "to": [
+        179.98,
+        -16.49
+      ],
+      "arc_y": 15,
+      "draw_dur": 1.55,
+      "travel_dur": 5.179999999999995,
+      "sticker": "banaba/boat.png",
+      "sticker_h": 100,
+      "color": "#ffda49"
+    }
+  ],
+  "sfx": [
+    {
+      "sfx": "whoosh_long",
+      "at": 0,
+      "vol": 0.22
+    },
+    {
+      "sfx": "whoosh",
+      "at": 2.75,
+      "vol": 0.22
+    },
+    {
+      "sfx": "button_1",
+      "at": 3.5,
+      "vol": 0.22
+    },
+    {
+      "sfx": "double_swish",
+      "at": 6.81,
+      "vol": 0.22
+    },
+    {
+      "sfx": "button_1",
+      "at": 7.57,
+      "vol": 0.22
+    },
+    {
+      "sfx": "collect",
+      "at": 9.68,
+      "vol": 0.22
+    },
+    {
+      "sfx": "digital",
+      "at": 11.46,
+      "vol": 0.22
+    },
+    {
+      "sfx": "paper_crumble",
+      "at": 14.02,
+      "vol": 0.22
+    },
+    {
+      "sfx": "click",
+      "at": 16.42,
+      "vol": 0.22
+    },
+    {
+      "sfx": "punch",
+      "at": 18.1,
+      "vol": 0.22
+    },
+    {
+      "sfx": "metal",
+      "at": 19.57,
+      "vol": 0.13
+    },
+    {
+      "sfx": "whoosh",
+      "at": 21.16,
+      "vol": 0.22
+    },
+    {
+      "sfx": "keyboard",
+      "at": 23.47,
+      "vol": 0.22
+    },
+    {
+      "sfx": "collect",
+      "at": 26,
+      "vol": 0.22
+    },
+    {
+      "sfx": "gear",
+      "at": 28,
+      "vol": 0.22
+    },
+    {
+      "sfx": "whoosh",
+      "at": 30.52,
+      "vol": 0.22
+    },
+    {
+      "sfx": "ocean_waves",
+      "at": 31.32,
+      "vol": 0.13
+    },
+    {
+      "sfx": "button_1",
+      "at": 34.8,
+      "vol": 0.22
+    },
+    {
+      "sfx": "button_2",
+      "at": 35.4,
+      "vol": 0.22
+    },
+    {
+      "sfx": "button_1",
+      "at": 36.28,
+      "vol": 0.22
+    },
+    {
+      "sfx": "button_2",
+      "at": 36.85,
+      "vol": 0.22
+    },
+    {
+      "sfx": "ding",
+      "at": 38.9,
+      "vol": 0.22
+    },
+    {
+      "sfx": "whoosh_long",
+      "at": 40.45,
+      "vol": 0.22
+    },
+    {
+      "sfx": "digital",
+      "at": 43.11,
+      "vol": 0.22
+    },
+    {
+      "sfx": "click",
+      "at": 45.4,
+      "vol": 0.22
+    },
+    {
+      "sfx": "gear",
+      "at": 46.7,
+      "vol": 0.22
+    },
+    {
+      "sfx": "paper_crumble",
+      "at": 51.02,
+      "vol": 0.22
+    },
+    {
+      "sfx": "seagulls",
+      "at": 53.38,
+      "vol": 0.13
+    },
+    {
+      "sfx": "droplet_big",
+      "at": 54.44,
+      "vol": 0.22
+    },
+    {
+      "sfx": "click",
+      "at": 56.7,
+      "vol": 0.22
+    },
+    {
+      "sfx": "ding",
+      "at": 57.8,
+      "vol": 0.22
+    },
+    {
+      "sfx": "whoosh",
+      "at": 59.13,
+      "vol": 0.22
+    },
+    {
+      "sfx": "whoosh_short",
+      "at": 63.82,
+      "vol": 0.22
+    },
+    {
+      "sfx": "lose",
+      "at": 65.65,
+      "vol": 0.13
+    },
+    {
+      "sfx": "boom",
+      "at": 66.8,
+      "vol": 0.13
+    },
+    {
+      "sfx": "keyboard",
+      "at": 70.4,
+      "vol": 0.22
+    },
+    {
+      "sfx": "cinematic_whoosh",
+      "at": 73.42,
+      "vol": 0.22
+    },
+    {
+      "sfx": "radar_ping",
+      "at": 76.5,
+      "vol": 0.22
+    },
+    {
+      "sfx": "whoosh_long",
+      "at": 79.87,
+      "vol": 0.22
+    },
+    {
+      "sfx": "ocean_waves",
+      "at": 81,
+      "vol": 0.13
+    }
+  ]
+}

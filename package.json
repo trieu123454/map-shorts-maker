@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "preview": "node render.mjs examples/storyboard.json --preview",
-    "demo": "node render.mjs examples/storyboard.json --silent-only --out examples/demo.mp4"
+    "preview": "node render.mjs jobs/demo/storyboard.json --preview",
+    "demo": "node render.mjs jobs/demo/storyboard.json --silent-only --out jobs/demo/demo.mp4"
   },
   "keywords": [],
   "author": "",

@@ -35,7 +35,7 @@ For a geography Short in the style studied from GeoGlobeTales, use the default s
 
 ### Motion and timing for geography Shorts
 
-Use `examples/storyboard.json` as a worked example. Follow the current narration when planning shots. For each explanation, choose a visible change that demonstrates it. For example, follow one cart to a port, move its cargo onto a ship, then follow that ship out to sea. Keep the objects anchored through the camera move.
+Use `jobs/demo/storyboard.json` as a worked example. Follow the current narration when planning shots. For each explanation, choose a visible change that demonstrates it. For example, follow one cart to a port, move its cargo onto a ship, then follow that ship out to sea. Keep the objects anchored through the camera move.
 
 - On a satellite approach, set `clouds` with start/end seconds, `origin_lon`, `pan` in pixels per degree, opacity and a `dive` curve. Let the three layers drift past the viewer and fade before the close-up. Keep the focal point clear. Only add blur after checking for ghosting on a short sample. Check the cut frame for stale zoom.
 - Put related objects in one `motion` group. Its `x,y` are the screen anchor and `cx,cy` are the local coordinates under that anchor. Animate `scale` and the center together. Use absolute seconds throughout. Numeric fields accepted by `at()` support arrays of [second, value] or [second, value, "linear"]. Child `layers` draw in order. Each needs its own `start_s` and `end_s`.
@@ -43,7 +43,7 @@ Use `examples/storyboard.json` as a worked example. Follow the current narration
 - Build office dialogue from an empty backdrop, separate transparent actors, desk, and props. Position feet on the same floor, match eye lines, and use `acting.neck` as a fraction of sprite height with timed `nod`, `shake`, or `reach` curves. Check that the sleeve color, cut line and arm direction suit the specific actor. Move props between actors on spoken cues. Give short replies room without music.
 - Set `preview_times` to seconds covering fast moves, interaction peaks, text, and the last shot. Inspect several frames on each side of transitions and listen to the final mix. Verify exported duration, frame count, cadence, audio peak and voice alignment. Include source information in a companion file where appropriate.
 
-For an explicitly requested voice clone, use voice.py with an authorized sample as shown in README.md. Keep personal recordings local.
+For an explicitly requested voice clone, use jobs/demo/voice.py with an authorized sample as shown in README.md. Keep personal recordings local.
 
 ### 1. Prep Audio (`prep_audio.py`)
 ```powershell

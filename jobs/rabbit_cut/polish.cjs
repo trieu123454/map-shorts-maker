@@ -1,0 +1,20 @@
+const fs=require("fs"),d='jobs/rabbit_cut/'
+let s=fs.readFileSync(d+'scene.js','utf8')
+s=s.replace('872-211*q,881+28','872-166*q,821+28').replace('540,1287','540,1306')
+.replace("label('1866',260,31.82,127)","label('1866',218,31.82,116)")
+.replace('1.017+.09*q+1.4*west','1.017+.06*q+1.4*west')
+.replace('134-14*west,lat=-26-west','134-14*west,lat=-26-west')
+.replace('let q=last?S(66.42,69.89):S(39.09,42.48),west=last?0:S(41.1,44.79)','let q=last?S(66.42,69.89):S(39.09,42.48),west=last?0:S(41.1,43.29)')
+.replace("let v=S(1,2)","let v=S(1,2)")
+.replace('if(p>=1){fn();return}','if(p>=1){fn();return}')
+.replace('let vign=g.createRadialGradient','g.restore();let vign=g.createRadialGradient')
+.replace("if(t<13.28){map();lens()}","g.save();if(t>13.1){let start=12.43;for(let cut of scenes){if(t<cut[0])break;start=cut[0]};const scale=1+.005*(t-start)*S(start,start+.38);g.translate(540,970);g.scale(scale,scale);g.translate(-540,-970)}if(t<13.28){map();lens()}")
+// Fade the final camera push with the shot instead of jumping at edit points.
+s=s.replace('const scale=1+.005*(t-start)*S(start,start+.38);','const prev=scenes.filter(c=>c[0]<start).at(-1)?.[0]??12.43;const scale=1+.005*((t-start)+(start-prev)*(1-S(start,start+.26)));')
+s=s.replace("if(t>13.1)","if(t>12.43)")
+// End the overlapping west-camera shots on the same map transform.
+s=s.replace('lat=mix(-27,-26,zoomOut)','lat=mix(-27,-26,S(65.81,67.24))')
+s=s.replace("g.globalAlpha=show;g.translate", "g.globalAlpha=show;g.translate")
+fs.writeFileSync(d+'scene.js',s)
+let r=fs.readFileSync(d+'render.cjs','utf8').replace('let b=await p.launch({','let b=await p.launch({protocolTimeout:1200000,').replace('let i=imgs.length;','if(process.env.CROPS)fs.writeFileSync("jobs/rabbit_cut/still"+t+".jpg",buf);let i=imgs.length;')
+fs.writeFileSync(d+'render.cjs',r)

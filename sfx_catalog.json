@@ -1,0 +1,260 @@
+{
+  "gear": {
+    "file": "assets/sfx/download_11/01_gear.wav",
+    "default_dur": 1.08,
+    "default_vol": 0.28
+  },
+  "scifi": {
+    "file": "assets/sfx/download_11/02_scifi.wav",
+    "default_dur": 0.58,
+    "default_vol": 0.28
+  },
+  "keyboard": {
+    "file": "assets/sfx/download_11/03_keyboard.wav",
+    "default_dur": 0.62,
+    "default_vol": 0.28
+  },
+  "click": {
+    "file": "assets/sfx/download_11/04_click.wav",
+    "default_dur": 0.24,
+    "default_vol": 0.28
+  },
+  "whoosh": {
+    "file": "assets/sfx/download_11/05_whoosh.wav",
+    "default_dur": 0.96,
+    "default_vol": 0.28
+  },
+  "digital": {
+    "file": "assets/sfx/download_11/06_digital.wav",
+    "default_dur": 0.46,
+    "default_vol": 0.28
+  },
+  "pencil": {
+    "file": "assets/sfx/download_11/07_pencil.wav",
+    "default_dur": 0.64,
+    "default_vol": 0.28
+  },
+  "futurist_1": {
+    "file": "assets/sfx/download_11/08_futurist_1.wav",
+    "default_dur": 0.689,
+    "default_vol": 0.28
+  },
+  "button_1": {
+    "file": "assets/sfx/download_11/09_button_1.wav",
+    "default_dur": 0.171,
+    "default_vol": 0.28
+  },
+  "futurist_2": {
+    "file": "assets/sfx/download_11/10_futurist_2.wav",
+    "default_dur": 0.59,
+    "default_vol": 0.28
+  },
+  "button_2": {
+    "file": "assets/sfx/download_11/11_button_2.wav",
+    "default_dur": 0.25,
+    "default_vol": 0.28
+  },
+  "radar_ping": {
+    "file": "assets/sfx/49053354-radar-ping-306440.mp3",
+    "default_dur": 1.25,
+    "default_vol": 0.24
+  },
+  "cabin_chime": {
+    "file": "assets/sfx/arunangshubanerjee-airbus-cabin-pa-beep-tone-passenger-announcement-chime-358248.mp3",
+    "default_dur": 1.5,
+    "default_vol": 0.24,
+    "default_start": 0.48
+  },
+  "ambient": {
+    "file": "assets/sfx/coffeebagaudiolab-ambient-sfx-250344.mp3",
+    "default_dur": 3,
+    "default_vol": 0.24
+  },
+  "seagulls": {
+    "file": "assets/sfx/dammafra-seagulls-435999.mp3",
+    "default_dur": 2,
+    "default_vol": 0.24
+  },
+  "machine_gun": {
+    "file": "assets/sfx/dragon-studio-machine-gun-sfx-631486.mp3",
+    "default_dur": 1.5,
+    "default_vol": 0.24
+  },
+  "ocean_waves": {
+    "file": "assets/sfx/dragon-studio-ocean-waves-376898.mp3",
+    "default_dur": 3,
+    "default_vol": 0.24
+  },
+  "lose": {
+    "file": "assets/sfx/drummusiclooper5000-lose-sfx-365579.mp3",
+    "default_dur": 1.4,
+    "default_vol": 0.24
+  },
+  "plane_flyover": {
+    "file": "assets/sfx/flutie8211-ff-single-prop-plane-flyover-3-641804.mp3",
+    "default_dur": 2.8,
+    "default_vol": 0.24
+  },
+  "cinematic_whoosh": {
+    "file": "assets/sfx/freesound_community-062864_ese-24142.mp3",
+    "default_dur": 1.8,
+    "default_vol": 0.24
+  },
+  "horror": {
+    "file": "assets/sfx/freesound_community-horror-sfx-3-103708.mp3",
+    "default_dur": 2,
+    "default_vol": 0.24
+  },
+  "flash": {
+    "file": "assets/sfx/kauasilbershlachparodes-camera-flash-494027.mp3",
+    "default_dur": 1.2,
+    "default_vol": 0.24
+  },
+  "shutter": {
+    "file": "assets/sfx/kauasilbershlachparodes-chutter-click-494024.mp3",
+    "default_dur": 0.38,
+    "default_vol": 0.24
+  },
+  "shutter_2": {
+    "file": "assets/sfx/kauasilbershlachparodes-shutter-click-2-494026.mp3",
+    "default_dur": 0.45,
+    "default_vol": 0.24
+  },
+  "whoosh_long": {
+    "file": "assets/sfx/keannix-whoosh-1-522923.mp3",
+    "default_dur": 1.6,
+    "default_vol": 0.24
+  },
+  "motorcycle": {
+    "file": "assets/sfx/kontraa-motorcycle-sound-effects-sfx-179535.mp3",
+    "default_dur": 2,
+    "default_vol": 0.24
+  },
+  "tense_trailer": {
+    "file": "assets/sfx/kontraa-tense-cinematic-trailer-sfx-181158.mp3",
+    "default_dur": 2,
+    "default_vol": 0.24
+  },
+  "collect": {
+    "file": "assets/sfx/litupsubway-key-collect-sfx-522219.mp3",
+    "default_dur": 0.85,
+    "default_vol": 0.24
+  },
+  "droplet_big": {
+    "file": "assets/sfx/mrstokes302-big-water-droplet-sfx-mrstokes302-589948.mp3",
+    "default_dur": 1.2,
+    "default_vol": 0.24
+  },
+  "paper_crumble": {
+    "file": "assets/sfx/mrstokes302-crumble-paper-sfx-mrstokes302-429190.mp3",
+    "default_dur": 1.8,
+    "default_vol": 0.24,
+    "default_start": 0.5
+  },
+  "pencil_writing": {
+    "file": "assets/sfx/mrstokes302-pencil-writing-sfx-mrstokes302-534206.mp3",
+    "default_dur": 1.3,
+    "default_vol": 0.24
+  },
+  "droplet": {
+    "file": "assets/sfx/mrstokes302-water-droplet-sfx-mrstokes302-530199.mp3",
+    "default_dur": 1.2,
+    "default_vol": 0.24
+  },
+  "water_splash": {
+    "file": "assets/sfx/neha_chaudhari-stone-falling-in-water-288559.mp3",
+    "default_dur": 1,
+    "default_vol": 0.24
+  },
+  "ding": {
+    "file": "assets/sfx/oxidvideos-ding-small-bell-sfx-411945.mp3",
+    "default_dur": 0.68,
+    "default_vol": 0.24
+  },
+  "page_turn": {
+    "file": "assets/sfx/oxidvideos-papernext-page-videogame-sfx-449926.mp3",
+    "default_dur": 0.55,
+    "default_vol": 0.24
+  },
+  "tabla": {
+    "file": "assets/sfx/ribhavagrawal-funny-african-tabla-230535.mp3",
+    "default_dur": 1.4,
+    "default_vol": 0.24
+  },
+  "metal": {
+    "file": "assets/sfx/ribhavagrawal-metal-beaten-sfx-230501.mp3",
+    "default_dur": 0.8,
+    "default_vol": 0.24
+  },
+  "double_swish": {
+    "file": "assets/sfx/ribhavagrawal-quick-double-swish-sfx-230502.mp3",
+    "default_dur": 1.05,
+    "default_vol": 0.24
+  },
+  "whoosh_short": {
+    "file": "assets/sfx/ribhavagrawal-woosh-230554.mp3",
+    "default_dur": 1,
+    "default_vol": 0.24
+  },
+  "punch": {
+    "file": "assets/sfx/soraatwod-punch-416719.mp3",
+    "default_dur": 0.7,
+    "default_vol": 0.24
+  },
+  "glitch": {
+    "file": "assets/sfx/sound_garage-glitch-fx-transitions-6-311803.mp3",
+    "default_dur": 0.7,
+    "default_vol": 0.24
+  },
+  "camera_click": {
+    "file": "assets/sfx/stevemotion-camera-click-569825.mp3",
+    "default_dur": 0.45,
+    "default_vol": 0.24
+  },
+  "boom": {
+    "file": "assets/sfx/submority-boom-geomorphism-cinematic-trailer-sound-effects-123876.mp3",
+    "default_dur": 1.5,
+    "default_vol": 0.24
+  },
+  "trailer_hit": {
+    "file": "assets/sfx/submority-morphed-metal-discharged-cinematic-trailer-sound-effects-124763.mp3",
+    "default_dur": 2,
+    "default_vol": 0.24
+  },
+  "jet_plane": {
+    "file": "assets/sfx/tanweraman-big-plane-sound-effect-247601.mp3",
+    "default_dur": 3.2,
+    "default_vol": 0.24
+  },
+  "gunshot": {
+    "file": "assets/sfx/universfield-gunshot-352466.mp3",
+    "default_dur": 0.7,
+    "default_vol": 0.24
+  },
+  "typing": {
+    "file": "assets/sfx/u_e4z0l99adk-typing-sound-359867.mp3",
+    "default_dur": 1.8,
+    "default_vol": 0.24,
+    "default_start": 2.45
+  },
+  "thunder": {
+    "file": "assets/sfx/u_q2hb2391vb-thunder-clap-521194.mp3",
+    "default_dur": 2,
+    "default_vol": 0.24
+  },
+  "misc_sfx": {
+    "file": "assets/sfx/u_zq7606rr5b-sfx-254468.mp3",
+    "default_dur": 1.5,
+    "default_vol": 0.24
+  },
+  "laugh_echo": {
+    "file": "assets/sfx/yoursperfectguy-ha-ha-echo-sound-effect-sfx-333777.mp3",
+    "default_dur": 1.2,
+    "default_vol": 0.24
+  },
+  "radio_static": {
+    "file": "assets/sfx/zenowaves-radio-static-break-627673.mp3",
+    "default_dur": 1.2,
+    "default_vol": 0.24
+  }
+}

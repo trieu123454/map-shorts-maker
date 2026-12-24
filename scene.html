@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Halifax - Boston OverSimplified Demo</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #142a33; }
+  canvas { display: block; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1080" height="1920"></canvas>
+<script src="/node_modules/d3-array/dist/d3-array.min.js"></script>
+<script src="/node_modules/d3-geo/dist/d3-geo.min.js"></script>
+<script src="/node_modules/topojson-client/dist/topojson-client.min.js"></script>
+<script>
+(() => {
+  const W = 1080, H = 1920, FPS = 30;
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  // Key locations [lon, lat]
+  const HALIFAX = [-63.58, 44.65];
+  const BOSTON = [-71.06, 42.36];
+  const CANADA_LBL = [-89.0, 56.5];
+  const NOVA_SCOTIA_PT = [-63.3, 45.05];
+  const LONDON = [-0.12, 51.5];
+  const PARIS = [2.35, 48.85];
+
+  // Exact geographic polygon isolating Nova Scotia (without New Brunswick / PEI) inside Canada's 50m coastline
+  const NOVA_SCOTIA_RING = [
+    [-66.65, 43.30],
+    [-66.65, 45.42],
+    [-64.95, 45.40],
+    [-64.18, 45.92],
+    [-61.75, 45.88],
+    [-60.35, 47.18],
+    [-59.60, 46.05],
+    [-60.95, 44.52],
+    [-64.20, 43.30],
+    [-66.65, 43.30]
+  ];
+
+  const CAMERA_KEYS = [
+    { t: 0.00,  lon: -76.0, lat: 50.5, scale: 760 },
+    { t: 1.65,  lon: -68.5, lat: 47.2, scale: 1120 },
+    { t: 2.35,  lon: -64.4, lat: 45.3, scale: 1850 },
+    { t: 3.70,  lon: -64.4, lat: 45.3, scale: 1850 },
+    { t: 4.90,  lon: -67.3, lat: 43.7, scale: 2250 },
+    { t: 6.50,  lon: -67.3, lat: 43.7, scale: 2250 },
+    { t: 7.20,  lon: -34.0, lat: 48.5, scale: 650 },
+    { t: 9.85,  lon: -36.0, lat: 48.5, scale: 720 },
+    { t: 11.40, lon: -63.4, lat: 45.1, scale: 2650 },
+    { t: 12.40, lon: -63.4, lat: 45.1, scale: 2650 },
+    { t: 13.55, lon: -63.58, lat: 44.65, scale: 4200 },
+    { t: 14.30, lon: -63.58, lat: 44.65, scale: 4200 },
+    { t: 15.65, lon: -25.5,  lat: 47.0,  scale: 680 },
+    { t: 18.55, lon: -24.5,  lat: 47.2,  scale: 695 }
+  ];
+
+  // Word-synced captions matching exact Whisper timestamps
+  const CAPTIONS = [
+    { start: 0.00, end: 0.68, words: [
+      { w: 'Why', s: 0.00, e: 0.24 }, { w: 'does', s: 0.24, e: 0.38 }, { w: 'Canada', s: 0.38, e: 0.68 }
+    ]},
+    { start: 0.68, end: 1.74, words: [
+      { w: 'every', s: 0.64, e: 1.08 }, { w: 'single', s: 1.08, e: 1.42 }, { w: 'year', s: 1.42, e: 1.74 }
+    ]},
+    { start: 1.74, end: 3.35, words: [
+      { w: 'cut', s: 1.74, e: 2.00 }, { w: 'down', s: 2.00, e: 2.22 }, { w: 'a', s: 2.22, e: 2.34 },
+      { w: 'giant', s: 2.34, e: 2.60 }, { w: 'Christmas', s: 2.60, e: 2.90 }, { w: 'tree', s: 2.90, e: 3.35 }
+    ]},
+    { start: 3.35, end: 4.96, words: [
+      { w: 'and', s: 3.35, e: 3.82 }, { w: 'send', s: 3.82, e: 4.06 }, { w: 'it', s: 4.06, e: 4.20 },
+      { w: 'all', s: 4.20, e: 4.32 }, { w: 'the', s: 4.32, e: 4.42 }, { w: 'way', s: 4.42, e: 4.54 },
+      { w: 'to', s: 4.54, e: 4.62 }, { w: 'Boston', s: 4.62, e: 4.96 }
+    ]},
+    { start: 4.96, end: 6.20, words: [
+      { w: 'completely', s: 4.96, e: 5.48 }, { w: 'for', s: 5.48, e: 5.80 }, { w: 'free?', s: 5.80, e: 6.20 }
+    ]},
+    { start: 6.75, end: 7.45, words: [
+      { w: 'You', s: 6.75, e: 6.96 }, { w: 'see,', s: 6.96, e: 7.45 }
+    ]},
+    { start: 7.50, end: 9.65, words: [
+      { w: 'this', s: 7.50, e: 7.68 }, { w: 'tradition', s: 7.68, e: 8.04 }, { w: 'dates', s: 8.04, e: 8.30 },
+      { w: 'back', s: 8.30, e: 8.56 }, { w: 'to', s: 8.56, e: 8.78 }, { w: 'World', s: 8.78, e: 8.98 },
+      { w: 'War', s: 8.98, e: 9.22 }, { w: 'One,', s: 9.22, e: 9.65 }
+    ]},
+    { start: 9.92, end: 11.98, words: [
+      { w: 'when', s: 9.92, e: 10.10 }, { w: 'the', s: 10.10, e: 10.22 }, { w: 'Canadian', s: 10.22, e: 10.52 },
+      { w: 'province', s: 10.52, e: 10.92 }, { w: 'of', s: 10.92, e: 11.18 }, { w: 'Nova', s: 11.18, e: 11.38 },
+      { w: 'Scotia,', s: 11.38, e: 11.98 }
+    ]},
+    { start: 12.08, end: 13.80, words: [
+      { w: 'specifically', s: 12.08, e: 12.58 }, { w: 'the', s: 12.58, e: 12.86 }, { w: 'city', s: 12.86, e: 13.08 },
+      { w: 'of', s: 13.08, e: 13.26 }, { w: 'Halifax,', s: 13.26, e: 13.80 }
+    ]},
+    { start: 13.95, end: 15.92, words: [
+      { w: 'was', s: 13.95, e: 14.18 }, { w: 'one', s: 14.18, e: 14.32 }, { w: 'of', s: 14.32, e: 14.42 },
+      { w: 'the', s: 14.42, e: 14.50 }, { w: 'major', s: 14.50, e: 14.72 }, { w: 'hubs', s: 14.72, e: 15.06 },
+      { w: 'supplying', s: 15.06, e: 15.42 }, { w: 'the', s: 15.42, e: 15.62 }, { w: 'Allies', s: 15.62, e: 15.92 }
+    ]},
+    { start: 15.92, end: 18.50, words: [
+      { w: 'with', s: 15.92, e: 16.20 }, { w: 'troops,', s: 16.20, e: 16.65 },
+      { w: 'weapons,', s: 16.82, e: 17.35 }, { w: 'and', s: 17.58, e: 17.84 }, { w: 'equipment.', s: 17.84, e: 18.50 }
+    ]}
+  ];
+
+  let landMesh = null;
+  let countriesMap = {};
+  let graticule = d3.geoGraticule10();
+  let grainPattern = null;
+  const imgs = {};
+
+  function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function easeInOutCubic(x) {
+    x = clamp01(x);
+    return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  }
+  function springOut(x) {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    const c4 = (2 * Math.PI) / 3;
+    return Math.pow(2, -9 * x) * Math.sin((x * 10 - 0.75) * c4) + 1;
+  }
+  function backOut(x) {
+    x = clamp01(x);
+    const c1 = 1.70158, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+  }
+
+  function getCamera(t) {
+    for (let i = 0; i < CAMERA_KEYS.length - 1; i++) {
+      const a = CAMERA_KEYS[i], b = CAMERA_KEYS[i + 1];
+      if (t >= a.t && t <= b.t) {
+        const u = easeInOutCubic((t - a.t) / Math.max(0.001, b.t - a.t));
+        // Log-interpolate scale so zooms move smoothly at constant visual rate
+        const s = Math.exp(lerp(Math.log(a.scale), Math.log(b.scale), u));
+        return { lon: lerp(a.lon, b.lon, u), lat: lerp(a.lat, b.lat, u), scale: s };
+      }
+    }
+    const last = CAMERA_KEYS[CAMERA_KEYS.length - 1];
+    return { lon: last.lon, lat: last.lat, scale: last.scale };
+  }
+
+  function quadBezier(p0, p1, p2, u) {
+    const k = 1 - u;
+    return [
+      k * k * p0[0] + 2 * k * u * p1[0] + u * u * p2[0],
+      k * k * p0[1] + 2 * k * u * p1[1] + u * u * p2[1]
+    ];
+  }
+
+  function loadImage(src) {
+    return new Promise((resolve, reject) => {
+      const im = new Image();
+      im.onload = () => resolve(im);
+      im.onerror = () => reject(new Error('Failed to load ' + src));
+      im.src = src;
+    });
+  }
+
+  function buildGrainPattern() {
+    const gc = document.createElement('canvas');
+    gc.width = 128; gc.height = 128;
+    const gctx = gc.getContext('2d');
+    const id = gctx.createImageData(128, 128);
+    let seed = 1337;
+    for (let i = 0; i < id.data.length; i += 4) {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      const n = (seed >>> 24);
+      id.data[i] = n; id.data[i + 1] = n; id.data[i + 2] = n;
+      id.data[i + 3] = 16;
+    }
+    gctx.putImageData(id, 0, 0);
+    return ctx.createPattern(gc, 'repeat');
+  }
+
+  window.initScene = async function () {
+    const world = await fetch('/node_modules/world-atlas/countries-50m.json').then(r => r.json());
+    const feats = topojson.feature(world, world.objects.countries).features;
+    for (const f of feats) {
+      countriesMap[String(f.id)] = f;
+    }
+    landMesh = topojson.merge(world, world.objects.countries.geometries);
+    const [can, tree, sol, ship] = await Promise.all([
+      loadImage('/assets/canadian.png'),
+      loadImage('/assets/tree.png'),
+      loadImage('/assets/soldier.png'),
+      loadImage('/assets/ship.png'),
+    ]);
+    imgs.canadian = can;
+    imgs.tree = tree;
+    imgs.soldier = sol;
+    imgs.ship = ship;
+    grainPattern = buildGrainPattern();
+  };
+
+  function drawSticker(img, cx, cy, targetH, scale = 1, rotRad = 0, flipX = false, alpha = 1) {
+    if (!img || scale <= 0.01 || alpha <= 0.01) return;
+    const aspect = img.width / img.height;
+    const dh = targetH * scale;
+    const dw = dh * aspect;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(cx, cy);
+    ctx.rotate(rotRad);
+    if (flipX) ctx.scale(-1, 1);
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.42)';
+    ctx.shadowBlur = 14;
+    ctx.shadowOffsetY = 6;
+    ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+    ctx.restore();
+  }
+
+  function drawBadge(text, cx, cy, opts = {}) {
+    const {
+      bg = '#d93829', fg = '#ffffff', border = '#1b1410',
+      fontSize = 44, padX = 28, padY = 14, scale = 1, rot = 0, alpha = 1, subtext = ''
+    } = opts;
+    if (scale <= 0.02 || alpha <= 0.02) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(cx, cy);
+    ctx.rotate(rot);
+    ctx.scale(scale, scale);
+    ctx.font = `900 ${fontSize}px "Arial Black", "Impact", sans-serif`;
+    const tw = ctx.measureText(text).width;
+    let stw = 0;
+    if (subtext) {
+      ctx.font = `800 ${Math.round(fontSize * 0.56)}px "Arial Black", sans-serif`;
+      stw = ctx.measureText(subtext).width;
+    }
+    const bw = Math.max(tw, stw) + padX * 2;
+    const bh = fontSize + padY * 2 + (subtext ? fontSize * 0.68 : 0);
+    const rx = -bw / 2, ry = -bh / 2;
+
+    ctx.shadowColor = 'rgba(0,0,0,0.45)';
+    ctx.shadowBlur = 16;
+    ctx.shadowOffsetY = 6;
+    ctx.fillStyle = bg;
+    ctx.strokeStyle = border;
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.roundRect(rx, ry, bw, bh, 14);
+    ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = `900 ${fontSize}px "Arial Black", "Impact", sans-serif`;
+    ctx.fillStyle = fg;
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = '#1b1410';
+    const mainY = subtext ? -fontSize * 0.28 : 2;
+    ctx.strokeText(text, 0, mainY);
+    ctx.fillText(text, 0, mainY);
+
+    if (subtext) {
+      ctx.font = `800 ${Math.round(fontSize * 0.56)}px "Arial Black", sans-serif`;
+      ctx.fillStyle = '#ffe478';
+      ctx.strokeText(subtext, 0, fontSize * 0.48);
+      ctx.fillText(subtext, 0, fontSize * 0.48);
+    }
+    ctx.restore();
+  }
+
+  function drawPin(px, py, scale, color = '#e63946') {
+    if (scale <= 0.02) return;
+    ctx.save();
+    ctx.translate(px, py);
+    ctx.scale(scale, scale);
+    ctx.shadowColor = 'rgba(0,0,0,0.45)';
+    ctx.shadowBlur = 10;
+    ctx.fillStyle = color;
+    ctx.strokeStyle = '#1b1410';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(-24, -26, -24, -58, 0, -58);
+    ctx.bezierCurveTo(24, -58, 24, -26, 0, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.stroke();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath();
+    ctx.arc(0, -37, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawCurvedArrow(x0, y0, cx, cy, x1, y1, prog, color = '#ffe04d') {
+    if (prog <= 0.01) return;
+    ctx.save();
+    ctx.strokeStyle = '#1b1410';
+    ctx.lineWidth = 14;
+    ctx.lineCap = 'round';
+    const steps = 28;
+    const maxS = Math.max(1, Math.floor(steps * prog));
+    ctx.beginPath();
+    for (let i = 0; i <= maxS; i++) {
+      const u = (i / steps);
+      const pt = quadBezier([x0, y0], [cx, cy], [x1, y1], u);
+      if (i === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]);
+    }
+    ctx.stroke();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 8;
+    ctx.stroke();
+
+    if (prog > 0.25) {
+      const tip = quadBezier([x0, y0], [cx, cy], [x1, y1], prog);
+      const prev = quadBezier([x0, y0], [cx, cy], [x1, y1], Math.max(0, prog - 0.05));
+      const ang = Math.atan2(tip[1] - prev[1], tip[0] - prev[0]);
+      ctx.translate(tip[0], tip[1]);
+      ctx.rotate(ang);
+      ctx.fillStyle = color;
+      ctx.strokeStyle = '#1b1410';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(14, 0);
+      ctx.lineTo(-14, -14);
+      ctx.lineTo(-10, 0);
+      ctx.lineTo(-14, 14);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawWeaponsBadge(cx, cy, scale) {
+    if (scale <= 0.02) return;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+    ctx.shadowColor = 'rgba(0,0,0,0.45)';
+    ctx.shadowBlur = 14;
+    ctx.fillStyle = '#334155';
+    ctx.strokeStyle = '#1b1410';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.roundRect(-86, -64, 172, 128, 18);
+    ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.stroke();
+
+    // Stylized WWI artillery shell + crossed rifles silhouette
+    ctx.fillStyle = '#f59e0b';
+    ctx.strokeStyle = '#1b1410';
+    ctx.lineWidth = 4;
+    for (let dx of [-32, 0, 32]) {
+      ctx.beginPath();
+      ctx.roundRect(dx - 11, -24, 22, 52, 4);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(dx - 11, -24);
+      ctx.quadraticCurveTo(dx, -48, dx + 11, -24);
+      ctx.closePath();
+      ctx.fillStyle = '#fde047';
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#f59e0b';
+    }
+    ctx.restore();
+  }
+
+  function drawEquipmentBadge(cx, cy, scale) {
+    if (scale <= 0.02) return;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+    ctx.shadowColor = 'rgba(0,0,0,0.45)';
+    ctx.shadowBlur = 14;
+    ctx.fillStyle = '#475569';
+    ctx.strokeStyle = '#1b1410';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.roundRect(-86, -64, 172, 128, 18);
+    ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.stroke();
+
+    // Wooden supply crate icon
+    ctx.fillStyle = '#b47b44';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.roundRect(-48, -42, 96, 84, 8);
+    ctx.fill();
+    ctx.stroke();
+    ctx.strokeStyle = '#5c3818';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(-42, -36); ctx.lineTo(42, 36);
+    ctx.moveTo(42, -36); ctx.lineTo(-42, 36);
+    ctx.stroke();
+    // Red cross / supply mark
+    ctx.fillStyle = '#e63946';
+    ctx.fillRect(-14, -6, 28, 12);
+    ctx.fillRect(-6, -14, 12, 28);
+    ctx.restore();
+  }
+
+  function drawCaptions(t) {
+    const active = CAPTIONS.find(c => t >= c.start && t <= c.end);
+    if (!active) return;
+    const enter = clamp01((t - active.start) / 0.10);
+    const pop = lerp(0.86, 1.0, backOut(enter));
+
+    ctx.save();
+    ctx.translate(W / 2, 1510);
+    ctx.scale(pop, pop);
+    const font = `900 62px "Arial Black", "Impact", sans-serif`;
+    ctx.font = font;
+    ctx.textBaseline = 'middle';
+
+    // Wrap into max 2 crisp lines centered
+    const lines = [[]];
+    let curW = 0;
+    const spaceW = 16;
+    for (const item of active.words) {
+      const ww = ctx.measureText(item.w).width;
+      if (lines[lines.length - 1].length > 0 && curW + ww > 880) {
+        lines.push([{ ...item, ww }]);
+        curW = ww;
+      } else {
+        lines[lines.length - 1].push({ ...item, ww });
+        curW += (lines[lines.length - 1].length > 1 ? spaceW : 0) + ww;
+      }
+    }
+
+    const lineH = 74;
+    const startY = -((lines.length - 1) * lineH) / 2;
+    lines.forEach((ln, li) => {
+      const totalW = ln.reduce((acc, it, idx) => acc + it.ww + (idx ? spaceW : 0), 0);
+      let x = -totalW / 2;
+      const y = startY + li * lineH;
+      for (const it of ln) {
+        const spoken = t >= it.s && t <= it.e + 0.06;
+        ctx.textAlign = 'left';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 14;
+        ctx.strokeStyle = '#0d1117';
+        ctx.shadowColor = 'rgba(0,0,0,0.65)';
+        ctx.shadowBlur = 12;
+        ctx.shadowOffsetY = 5;
+        ctx.strokeText(it.w, x, y);
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = spoken ? '#ffe04d' : '#ffffff';
+        ctx.fillText(it.w, x, y);
+        x += it.ww + spaceW;
+      }
+    });
+    ctx.restore();
+  }
+
+  window.renderFrame = function (frameIdx) {
+    const t = frameIdx / FPS;
+    const cam = getCamera(t);
+
+    // Subtle vintage WWI atmosphere intensity during 7.0s..14.5s
+    const wwiAmt = t < 6.8 ? 0 : (t < 7.2 ? clamp01((t - 6.8) / 0.4) : (t < 14.3 ? 1 : clamp01(1 - (t - 14.3) / 0.8)));
+
+    // Camera stamp impact shake at 8.78s ("World War One")
+    let shakeX = 0, shakeY = 0;
+    if (t >= 8.78 && t <= 9.25) {
+      const decay = Math.exp(-(t - 8.78) * 10);
+      shakeX = Math.sin(t * 95) * 18 * decay;
+      shakeY = Math.cos(t * 110) * 14 * decay;
+    }
+
+    const proj = d3.geoMercator()
+      .center([cam.lon, cam.lat])
+      .scale(cam.scale)
+      .translate([W / 2 + shakeX, H * 0.47 + shakeY]);
+    const path = d3.geoPath(proj, ctx);
+
+    // 1. Ocean gradient background
+    const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.44, 80, W * 0.5, H * 0.48, 1280);
+    bgGrad.addColorStop(0, wwiAmt > 0.5 ? '#2b4f58' : '#316575');
+    bgGrad.addColorStop(1, wwiAmt > 0.5 ? '#12262e' : '#16333e');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle map graticule
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.055)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    path(graticule);
+    ctx.stroke();
+    ctx.restore();
+
+    // 2. Base landmass with subtle teal coastal glow
+    if (landMesh) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(130, 225, 235, 0.32)';
+      ctx.shadowBlur = 18;
+      ctx.fillStyle = wwiAmt > 0.5 ? '#aa9470' : '#bfa780';
+      ctx.beginPath();
+      path(landMesh);
+      ctx.fill();
+      ctx.shadowColor = 'transparent';
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = '#473a29';
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 3. Country highlights
+    const caAlpha = clamp01((t - 0.35) / 0.30);
+    if (caAlpha > 0 && countriesMap['124']) {
+      ctx.save();
+      ctx.globalAlpha = caAlpha * (wwiAmt > 0.5 ? 0.52 : 0.85);
+      ctx.fillStyle = '#c93838';
+      ctx.beginPath();
+      path(countriesMap['124']);
+      ctx.fill();
+      ctx.globalAlpha = caAlpha * 0.85;
+      ctx.lineWidth = 2.6;
+      ctx.strokeStyle = '#fff5e1';
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    const usAlpha = clamp01((t - 3.40) / 0.35) * (t > 6.50 ? clamp01(1 - (t - 6.50) / 0.30) : 1);
+    if (usAlpha > 0 && countriesMap['840']) {
+      ctx.save();
+      ctx.globalAlpha = usAlpha * 0.84;
+      ctx.fillStyle = '#3388ab';
+      ctx.beginPath();
+      path(countriesMap['840']);
+      ctx.fill();
+      ctx.lineWidth = 2.4;
+      ctx.strokeStyle = '#e0f4ff';
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Exact Nova Scotia geographic highlight clipped strictly inside Canada's real 50m coastline
+    const nsAlpha = clamp01((t - 11.10) / 0.35);
+    if (nsAlpha > 0 && countriesMap['124']) {
+      ctx.save();
+      ctx.beginPath();
+      path(countriesMap['124']);
+      ctx.clip();
+      ctx.globalAlpha = nsAlpha * 0.94;
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath();
+      NOVA_SCOTIA_RING.forEach((pt, idx) => {
+        const p = proj(pt);
+        if (idx === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+      });
+      ctx.closePath();
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#fef08a';
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Allies highlight (UK & France) at 14.80s
+    const alliesAlpha = clamp01((t - 14.80) / 0.45);
+    if (alliesAlpha > 0) {
+      for (const [cid, col] of [['826', '#c93838'], ['250', '#2b5ec9']]) {
+        if (!countriesMap[cid]) continue;
+        ctx.save();
+        ctx.globalAlpha = alliesAlpha * 0.88;
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        path(countriesMap[cid]);
+        ctx.fill();
+        ctx.lineWidth = 2.6;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    // Subtle paper grain over map
+    if (grainPattern) {
+      ctx.save();
+      ctx.fillStyle = grainPattern;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
+
+    // 4. Scene-specific labels, routes, stickers & effects
+    const halPx = proj(HALIFAX);
+    const bosPx = proj(BOSTON);
+    const canPx = proj(CANADA_LBL);
+    const nsPx = proj(NOVA_SCOTIA_PT);
+    const lonPx = proj(LONDON);
+    const parPx = proj(PARIS);
+
+    // Beat A: Canada + Every Year (0.38..6.55s)
+    if (t < 6.65) {
+      const caLblA = clamp01((t - 0.38) / 0.25) * (t > 2.30 ? clamp01(1 - (t - 2.30) / 0.45) : 1);
+      if (caLblA > 0) {
+        drawBadge('CANADA', canPx[0], canPx[1], {
+          bg: 'rgba(20, 20, 24, 0.82)', fontSize: 48, scale: backOut((t - 0.38) / 0.25), alpha: caLblA
+        });
+      }
+      if (t >= 0.85 && t <= 3.30) {
+        const yrExit = t > 2.85 ? clamp01(1 - (t - 2.85) / 0.40) : 1;
+        drawBadge('EVERY SINGLE YEAR', W / 2, 310, {
+          bg: '#d93829', fontSize: 42, scale: springOut((t - 0.85) / 0.45), alpha: yrExit
+        });
+      }
+
+      // USA label appears cleanly when zooming toward Boston
+      if (t >= 3.85 && t <= 6.55) {
+        const usaPt = proj([-76.5, 40.5]);
+        drawBadge('USA', usaPt[0], usaPt[1], {
+          bg: 'rgba(22, 68, 92, 0.90)', fontSize: 38, scale: backOut((t - 3.85) / 0.30)
+        });
+      }
+
+      // Canadian lumberjack on Nova Scotia (1.74..6.55s)
+      if (t >= 1.74) {
+        const cScale = springOut((t - 1.74) / 0.45);
+        const chop = (t < 3.6) ? Math.sin((t - 1.74) * 14) * 0.14 : Math.sin(t * 4) * 0.04;
+        const lumX = halPx[0] - 85, lumY = halPx[1] - 40;
+        drawSticker(imgs.canadian, lumX, lumY, 270, cScale, chop);
+
+        // Wood chip sparks when chopping (1.9..3.1s)
+        if (t >= 1.9 && t <= 3.1) {
+          ctx.save();
+          for (let k = 0; k < 5; k++) {
+            const p = ((t - 1.9) * 2.2 + k * 0.22) % 1;
+            const cx = lumX + 95 + p * (40 + k * 14);
+            const cy = lumY - 10 - Math.sin(p * Math.PI) * 55 + p * 35;
+            ctx.fillStyle = k % 2 ? '#e6b87d' : '#fff3b0';
+            ctx.strokeStyle = '#1b1410';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.rect(cx, cy, 12, 8);
+            ctx.fill();
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+      }
+
+      // Glowing golden gift route Halifax -> Boston (3.82..6.55s)
+      const shipProg = t >= 3.82 ? easeInOutCubic((t - 3.82) / 1.35) : 0;
+      const ctrl = [0.5 * (halPx[0] + bosPx[0]) - 35, 0.5 * (halPx[1] + bosPx[1]) - 180];
+      if (shipProg > 0) {
+        ctx.save();
+        ctx.strokeStyle = '#1b1410';
+        ctx.lineWidth = 14;
+        ctx.setLineDash([22, 16]);
+        ctx.beginPath();
+        for (let i = 0; i <= 40 * shipProg; i++) {
+          const u = i / 40;
+          const pt = quadBezier(halPx, ctrl, bosPx, u);
+          if (i === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]);
+        }
+        ctx.stroke();
+        ctx.strokeStyle = '#ffe04d';
+        ctx.lineWidth = 8;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Giant Christmas Tree: pops beside Canadian, then rides the arc to Boston
+      if (t >= 2.35) {
+        const treePop = springOut((t - 2.35) / 0.45);
+        const startPos = [halPx[0] + 105, halPx[1] - 55];
+        const endPos = [bosPx[0], bosPx[1] - 95];
+        const tPos = t < 3.82 ? startPos : quadBezier(startPos, ctrl, endPos, shipProg);
+        const bob = (t >= 3.82 && shipProg < 0.99) ? Math.sin(t * 16) * 0.08 : 0;
+        drawSticker(imgs.tree, tPos[0], tPos[1], 295, treePop, bob);
+      }
+
+      // Boston Pin + "$0 FREE!" tag
+      if (t >= 4.55) {
+        drawPin(bosPx[0], bosPx[1], backOut((t - 4.55) / 0.30), '#e63946');
+        drawBadge('BOSTON', bosPx[0] - 10, bosPx[1] + 58, {
+          bg: '#1d3557', fontSize: 34, padX: 20, padY: 10, scale: backOut((t - 4.62) / 0.25)
+        });
+      }
+      if (t >= 5.55) {
+        const sw = springOut((t - 5.55) / 0.45);
+        const swing = Math.sin((t - 5.55) * 8) * Math.exp(-(t - 5.55) * 2.5) * 0.25;
+        drawBadge('$0 — FREE!', bosPx[0] + 20, bosPx[1] - 325, {
+          bg: '#16a34a', fg: '#ffffff', fontSize: 44, scale: sw, rot: swing, subtext: 'NO CHARGE!'
+        });
+      }
+    }
+
+    // Beat B: OverSimplified Rewind Effect (6.55..7.22s)
+    if (t >= 6.55 && t <= 7.22) {
+      const rp = clamp01((t - 6.55) / 0.67);
+      ctx.save();
+      ctx.fillStyle = `rgba(255, 240, 200, ${0.22 * Math.sin(rp * Math.PI)})`;
+      ctx.fillRect(0, 0, W, H);
+      // Scanlines
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
+      for (let sy = (frameIdx * 17) % 24; sy < H; sy += 24) {
+        ctx.fillRect(0, sy, W, 6);
+      }
+      // 3 bold white rewind triangles
+      const rwScale = Math.sin(rp * Math.PI);
+      ctx.translate(W / 2, H * 0.46);
+      ctx.scale(0.85 + 0.35 * rwScale, 0.85 + 0.35 * rwScale);
+      for (let i = -1; i <= 1; i++) {
+        const ox = i * 115 - rp * 40;
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#1b1410';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.moveTo(ox - 55, 0);
+        ctx.lineTo(ox + 45, -55);
+        ctx.lineTo(ox + 45, 55);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Beat C: World War I Stamp (8.60..10.50s)
+    if (t >= 8.60 && t <= 10.60) {
+      const enter = backOut((t - 8.60) / 0.25);
+      const exitA = t > 10.05 ? clamp01(1 - (t - 10.05) / 0.45) : 1;
+      drawBadge('WORLD WAR I', W / 2, 420, {
+        bg: '#991b1b', fg: '#ffffff', fontSize: 64, padX: 38, padY: 22,
+        scale: lerp(2.2, 1.0, clamp01((t - 8.60) / 0.22)) * enter, rot: -0.05, alpha: exitA,
+        subtext: '1914 – 1918'
+      });
+    }
+
+    // Beat D: Nova Scotia Callout + Halifax Pulse (11.10..14.60s)
+    if (t >= 11.10 && t <= 14.60) {
+      const nsFade = t > 14.00 ? clamp01(1 - (t - 14.00) / 0.50) : 1;
+      const arrProg = clamp01((t - 11.15) / 0.40);
+      drawBadge('NOVA SCOTIA', nsPx[0] - 180, nsPx[1] - 290, {
+        bg: '#d97706', fontSize: 42, scale: backOut((t - 11.15) / 0.28), alpha: nsFade
+      });
+      ctx.save();
+      ctx.globalAlpha = nsFade;
+      drawCurvedArrow(nsPx[0] - 165, nsPx[1] - 235, nsPx[0] - 140, nsPx[1] - 100, nsPx[0] - 12, nsPx[1] - 12, arrProg);
+      ctx.restore();
+
+      if (t >= 13.15) {
+        const pulse = ((t - 13.15) * 1.6) % 1;
+        ctx.save();
+        ctx.globalAlpha = (1 - pulse) * nsFade;
+        ctx.strokeStyle = '#fde047';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.arc(halPx[0], halPx[1], 18 + pulse * 130, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        drawPin(halPx[0], halPx[1], backOut((t - 13.18) / 0.25), '#f59e0b');
+        drawBadge('HALIFAX', halPx[0] + 145, halPx[1] + 20, {
+          bg: '#1b1410', fg: '#fde047', fontSize: 44, scale: backOut((t - 13.26) / 0.25), alpha: nsFade,
+          subtext: 'MAJOR SUPPLY HUB'
+        });
+      }
+    }
+
+    // Beat E: Supplying the Allies — Convoy Ships + Troops + Weapons + Equipment (14.80..18.55s)
+    if (t >= 14.80) {
+      drawBadge('THE ALLIES', Math.min(895, lonPx[0] + 10), parPx[1] + 150, {
+        bg: '#1e3a8a', fontSize: 36, padX: 20, padY: 10, scale: backOut((t - 14.85) / 0.30)
+      });
+
+      // 3 glowing Atlantic convoy routes with animated steamships
+      const targets = [lonPx, [0.5 * (lonPx[0] + parPx[0]), 0.5 * (lonPx[1] + parPx[1])], parPx];
+      const arcOffsets = [-155, -85, -25];
+      targets.forEach((tgt, i) => {
+        const startDelay = 15.05 + i * 0.22;
+        const routeProg = clamp01((t - startDelay) / 1.35);
+        if (routeProg <= 0) return;
+        const mid = [0.5 * (halPx[0] + tgt[0]), 0.5 * (halPx[1] + tgt[1]) + arcOffsets[i]];
+        ctx.save();
+        ctx.strokeStyle = '#1b1410';
+        ctx.lineWidth = 10;
+        ctx.setLineDash([16, 14]);
+        ctx.beginPath();
+        for (let k = 0; k <= 36 * routeProg; k++) {
+          const pt = quadBezier(halPx, mid, tgt, k / 36);
+          if (k === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]);
+        }
+        ctx.stroke();
+        ctx.strokeStyle = '#60a5fa';
+        ctx.lineWidth = 5;
+        ctx.stroke();
+        ctx.restore();
+
+        // Ship glides along path
+        const uShip = Math.min(0.86, clamp01((t - startDelay) / 2.60));
+        const sPt = quadBezier(halPx, mid, tgt, uShip);
+        const bob = Math.sin(t * 7 + i * 2) * 0.06;
+        drawSticker(imgs.ship, sPt[0], sPt[1] - 12, 124, backOut((t - startDelay) / 0.28), bob, false);
+      });
+
+      // Troops (16.15s)
+      if (t >= 16.15) {
+        const trS = springOut((t - 16.15) / 0.42);
+        const baseX = 240, baseY = 470;
+        for (let i = -1; i <= 1; i++) {
+          const hop = Math.abs(Math.sin(t * 8 + i)) * 10;
+          drawSticker(imgs.soldier, baseX + i * 78, baseY - hop, 190, trS, Math.sin(t * 6 + i) * 0.05);
+        }
+        drawBadge('TROOPS', baseX, baseY + 120, {
+          bg: '#4d7c0f', fontSize: 34, padX: 22, padY: 10, scale: trS
+        });
+      }
+
+      // Weapons (16.82s)
+      if (t >= 16.82) {
+        const wpS = springOut((t - 16.82) / 0.42);
+        const wx = 540, wy = 450;
+        drawWeaponsBadge(wx, wy, wpS);
+        drawBadge('WEAPONS', wx, wy + 96, {
+          bg: '#b91c1c', fontSize: 34, padX: 20, padY: 10, scale: wpS
+        });
+      }
+
+      // Equipment (17.75s)
+      if (t >= 17.75) {
+        const eqS = springOut((t - 17.75) / 0.42);
+        const ex = 825, ey = 450;
+        drawEquipmentBadge(ex, ey, eqS);
+        drawBadge('EQUIPMENT', ex, ey + 96, {
+          bg: '#b45309', fontSize: 34, padX: 18, padY: 10, scale: eqS
+        });
+      }
+    }
+
+    // Cinematic subtle vignette around frame edges
+    const vig = ctx.createRadialGradient(W / 2, H / 2, W * 0.42, W / 2, H / 2, H * 0.65);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, wwiAmt > 0.5 ? 'rgba(20, 12, 4, 0.42)' : 'rgba(6, 15, 22, 0.30)');
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+
+    // Word-synced captions
+    drawCaptions(t);
+  };
+})();
+</script>
+</body>
+</html>

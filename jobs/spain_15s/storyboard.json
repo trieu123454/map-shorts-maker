@@ -1,0 +1,128 @@
+{
+  "duration_s": 15,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "words_json": "words.json",
+  "no_glow": true,
+  "camera": [
+    {
+      "t": 0,
+      "lon": 5,
+      "lat": 47,
+      "scale": 1400
+    },
+    {
+      "t": 1.55,
+      "lon": -3.4,
+      "lat": 40.5,
+      "scale": 3500
+    },
+    {
+      "t": 3.2,
+      "lon": -3.4,
+      "lat": 40.5,
+      "scale": 3650
+    },
+    {
+      "t": 5.9,
+      "lon": -3,
+      "lat": 42,
+      "scale": 3450
+    },
+    {
+      "t": 7,
+      "lon": -3,
+      "lat": 42,
+      "scale": 3450
+    },
+    {
+      "t": 9,
+      "lon": 0,
+      "lat": 43,
+      "scale": 4600
+    },
+    {
+      "t": 12.4,
+      "lon": 1.9,
+      "lat": 42.5,
+      "scale": 7600
+    },
+    {
+      "t": 14,
+      "lon": 1.98,
+      "lat": 42.46,
+      "scale": 11500
+    },
+    {
+      "t": 15,
+      "lon": 1.98,
+      "lat": 42.46,
+      "scale": 11500
+    }
+  ],
+  "countries": [
+    {
+      "id": "724",
+      "start_s": 0.35,
+      "end_s": 15.5,
+      "color": "#ff943b"
+    },
+    {
+      "id": "250",
+      "start_s": 6.1,
+      "end_s": 15.5,
+      "color": "#559cf2"
+    },
+    {
+      "id": "620",
+      "start_s": 6.52,
+      "end_s": 15.5,
+      "color": "#54d2aa"
+    }
+  ],
+  "map_labels": [
+    {
+      "text": "SPAIN",
+      "lon": -3.5,
+      "lat": 39.9,
+      "start_s": 0.45,
+      "end_s": 10,
+      "size": 50
+    },
+    {
+      "text": "FRANCE",
+      "lon": 2,
+      "lat": 45,
+      "start_s": 6.1,
+      "end_s": 13,
+      "size": 36
+    },
+    {
+      "text": "PORTUGAL",
+      "lon": -8.25,
+      "lat": 39.6,
+      "start_s": 6.52,
+      "end_s": 8.9,
+      "size": 30
+    },
+    {
+      "text": "Ll\u00edvia",
+      "lon": 1.98,
+      "lat": 42.75,
+      "start_s": 13.1,
+      "end_s": 15.5,
+      "size": 42
+    }
+  ],
+  "pins": [
+    {
+      "lon": 1.98,
+      "lat": 42.46,
+      "start_s": 13.1,
+      "end_s": 15.5,
+      "pulse": true,
+      "color": "#ffe050"
+    }
+  ]
+}
