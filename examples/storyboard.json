@@ -1,0 +1,29 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "basemap": "cartoon",
+  "duration_s": 3,
+  "fps": 30,
+  "preview_times": [
+    0,
+    0.6,
+    1.2,
+    1.8,
+    2.4,
+    2.96
+  ],
+  "camera": [
+    {
+      "t": 0,
+      "lon": 118,
+      "lat": -16,
+      "scale": 680
+    },
+    {
+      "t": 3,
+      "lon": 134,
+      "lat": -26,
+      "scale": 1250
+    }
+  ]
+}
